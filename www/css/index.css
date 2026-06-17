@@ -22,6 +22,26 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg-top: #E4E4E4;
+    --bg-bottom: #A7A7A7;
+    --text-color: #000000;
+    --event-listening-bg: #333333;
+    --event-received-bg: #4B946A;
+    --toggle-bg: rgba(255,255,255,0.9);
+    --toggle-color: #000000;
+}
+
+.dark-theme {
+    --bg-top: #1B1B1B;
+    --bg-bottom: #585858;
+    --text-color: #FFFFFF;
+    --event-listening-bg: #222222;
+    --event-received-bg: #4B946A;
+    --toggle-bg: rgba(0,0,0,0.6);
+    --toggle-color: #FFFFFF;
+}
+
 html {
     overscroll-behavior: none;
 }
@@ -30,8 +50,8 @@ body {
     -webkit-touch-callout: none;                /* prevent callout to copy image, etc when tap to hold */
     -webkit-text-size-adjust: none;             /* prevent webkit from resizing text to fit */
     -webkit-user-select: none;                  /* prevent copy paste, to allow, change 'none' to 'text' */
-    background-color:#E4E4E4;
-    background-image:linear-gradient(to bottom, #A7A7A7 0%, #E4E4E4 51%);
+    background-color:var(--bg-bottom);
+    background-image:linear-gradient(to bottom, var(--bg-top) 0%, var(--bg-bottom) 51%);
     font-family: system-ui, -apple-system, -apple-system-font, 'Segoe UI', 'Roboto', sans-serif;
     font-size:12px;
     height:100vh;
@@ -80,19 +100,19 @@ h1 {
 
 .event {
     border-radius:4px;
-    color:#FFFFFF;
+    color:var(--text-color);
     font-size:12px;
     margin:0px 30px;
     padding:2px 0px;
 }
 
 .event.listening {
-    background-color:#333333;
+    background-color:var(--event-listening-bg);
     display:block;
 }
 
 .event.received {
-    background-color:#4B946A;
+    background-color:var(--event-received-bg);
     display:none;
 }
 
@@ -110,9 +130,15 @@ h1 {
     animation:fade 3000ms infinite;
 }
 
-
-@media screen and (prefers-color-scheme: dark) {
-    body {
-        background-image:linear-gradient(to bottom, #585858 0%, #1B1B1B 51%);
-    }
+#theme-toggle {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    background: var(--toggle-bg);
+    color: var(--toggle-color);
+    font-size: 12px;
+    text-transform: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    margin-top: 8px;
 }
